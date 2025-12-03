@@ -16,23 +16,18 @@ const Vitrine = () => {
 
   return (
     <div className="h-screen w-full overflow-hidden flex flex-col">
-      {/* Header fixo - 80px */}
-      <div className="h-20 flex-shrink-0">
-        <Header />
-      </div>
+      <Header />
+      
+      {/* Espaçador para compensar o header fixo - 80px */}
+      <div className="h-20 flex-shrink-0" />
       
       {/* Iframe - ocupa espaço restante (100vh - 80px header - 63px badge) */}
-      <div 
-        className="w-full flex-1"
+      <iframe
+        src="https://eletmania.egestor.com.br/vitrine/"
+        title="Demonstração de Vitrine"
+        className="w-full border-none flex-1"
         style={{ height: "calc(100vh - 80px - 63px)" }}
-      >
-        <iframe
-          src="https://eletmania.egestor.com.br/vitrine/"
-          title="Demonstração de Vitrine"
-          className="w-full h-full border-none"
-          style={{ border: "none" }}
-        />
-      </div>
+      />
       
       {/* Espaço reservado para o badge MonteSite - 63px */}
       <div className="h-[63px] flex-shrink-0 w-full" />
