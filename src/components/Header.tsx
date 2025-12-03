@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, Mail } from "lucide-react";
 import logo from "@/assets/logo-eletrica-mania.jpg";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const location = useLocation();
+  const isHomePage = location.pathname === "/";
 
   useEffect(() => {
     const handleScroll = () => {
@@ -15,11 +18,81 @@ const Header = () => {
   }, []);
 
   const navLinks = [
-    { href: "#inicio", label: "Início" },
-    { href: "#sobre", label: "Sobre" },
-    { href: "#produtos", label: "Produtos" },
-    { href: "#contato", label: "Contato" },
+    { href: isHomePage ? "#inicio" : "/#inicio", label: "Início" },
+    { href: isHomePage ? "#sobre" : "/#sobre", label: "Sobre" },
+    { href: isHomePage ? "#produtos" : "/#produtos", label: "Produtos" },
+    { href: "/vitrine", label: "Vitrine", isPage: true },
+    { href: isHomePage ? "#contato" : "/#contato", label: "Contato" },
   ];
+
+  const renderNavLink = (link: { href: string; label: string; isPage?: boolean }) => {
+    if (link.isPage) {
+      return (
+        <Link
+          to={link.href}
+          className="font-heading font-medium text-foreground hover:text-primary transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all hover:after:w-full"
+        >
+          {link.label}
+        </Link>
+      );
+    }
+    
+    if (!isHomePage && link.href.startsWith("/#")) {
+      return (
+        <Link
+          to={link.href}
+          className="font-heading font-medium text-foreground hover:text-primary transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all hover:after:w-full"
+        >
+          {link.label}
+        </Link>
+      );
+    }
+
+    return (
+      <a
+        href={link.href}
+        className="font-heading font-medium text-foreground hover:text-primary transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all hover:after:w-full"
+      >
+        {link.label}
+      </a>
+    );
+  };
+
+  const renderMobileNavLink = (link: { href: string; label: string; isPage?: boolean }) => {
+    if (link.isPage) {
+      return (
+        <Link
+          to={link.href}
+          onClick={() => setIsMobileMenuOpen(false)}
+          className="block font-heading font-medium text-foreground hover:text-primary transition-colors py-2"
+        >
+          {link.label}
+        </Link>
+      );
+    }
+    
+    if (!isHomePage && link.href.startsWith("/#")) {
+      return (
+        <Link
+          to={link.href}
+          onClick={() => setIsMobileMenuOpen(false)}
+          className="block font-heading font-medium text-foreground hover:text-primary transition-colors py-2"
+        >
+          {link.label}
+        </Link>
+      );
+    }
+
+    return (
+      <a
+        href={link.href}
+        onClick={() => setIsMobileMenuOpen(false)}
+        className="block font-heading font-medium text-foreground hover:text-primary transition-colors py-2"
+      >
+        {link.label}
+      </a>
+    );
+  };
 
   return (
     <header
@@ -48,25 +121,18 @@ const Header = () => {
       {/* Main header */}
       <div className="container-custom py-4">
         <nav className="flex items-center justify-between">
-          <a href="#inicio" className="flex items-center gap-3">
+          <Link to="/" className="flex items-center gap-3">
             <img
               src={logo}
               alt="ELÉTRICA MANIA - Logo"
               className="h-12 md:h-14 w-auto"
             />
-          </a>
+          </Link>
 
           {/* Desktop Navigation */}
           <ul className="hidden md:flex items-center gap-8">
             {navLinks.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className="font-heading font-medium text-foreground hover:text-primary transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all hover:after:w-full"
-                >
-                  {link.label}
-                </a>
-              </li>
+              <li key={link.href}>{renderNavLink(link)}</li>
             ))}
           </ul>
 
@@ -98,15 +164,7 @@ const Header = () => {
           <div className="md:hidden mt-4 pb-4 border-t border-border pt-4 animate-fade-in">
             <ul className="flex flex-col gap-4">
               {navLinks.map((link) => (
-                <li key={link.href}>
-                  <a
-                    href={link.href}
-                    onClick={() => setIsMobileMenuOpen(false)}
-                    className="block font-heading font-medium text-foreground hover:text-primary transition-colors py-2"
-                  >
-                    {link.label}
-                  </a>
-                </li>
+                <li key={link.href}>{renderMobileNavLink(link)}</li>
               ))}
               <li>
                 <a
