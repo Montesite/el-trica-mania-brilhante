@@ -12,22 +12,15 @@ const Vitrine = () => {
     };
   }, []);
 
-  // Header tem ~112px no desktop (32px top bar + 80px main) e ~80px no mobile
-  const headerHeight = "112px";
-  const badgeHeight = "63px";
-
   return (
-    <div className="h-screen w-full overflow-hidden">
+    <div className="h-screen w-full overflow-hidden flex flex-col">
       <Header />
       
-      {/* Container do iframe - começa após o header */}
-      <div 
-        className="w-full"
-        style={{ 
-          paddingTop: headerHeight,
-          height: `calc(100vh - ${badgeHeight})`,
-        }}
-      >
+      {/* Espaçador fixo para o header - 120px desktop, 88px mobile */}
+      <div className="flex-shrink-0 h-[88px] md:h-[120px]" />
+      
+      {/* Iframe ocupa todo o espaço restante menos o badge */}
+      <div className="flex-1 w-full" style={{ marginBottom: "63px" }}>
         <iframe
           src="https://eletmania.egestor.com.br/vitrine/"
           title="Demonstração de Vitrine"
