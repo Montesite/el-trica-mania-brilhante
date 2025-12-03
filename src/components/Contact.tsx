@@ -29,41 +29,41 @@ const Contact = () => {
   ];
 
   return (
-    <section id="contato" className="section-padding bg-muted">
+    <section id="contato" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-muted">
       <div className="container-custom">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block text-primary font-heading font-semibold text-sm uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 md:mb-16 px-4 sm:px-0">
+          <span className="inline-block text-primary font-heading font-semibold text-xs sm:text-sm uppercase tracking-wider mb-3 sm:mb-4">
             Fale conosco
           </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-foreground mb-4 sm:mb-6">
             Entre em contato
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
             Estamos à disposição para atender você. Entre em contato e tire suas
             dúvidas ou solicite um orçamento.
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid lg:grid-cols-2 gap-6 sm:gap-8 md:gap-12">
           {/* Contact Info */}
-          <div className="space-y-6">
+          <div className="space-y-4 sm:space-y-6 order-2 lg:order-1">
             {contactInfo.map((info, index) => (
               <div
                 key={index}
-                className="flex items-start gap-4 bg-background p-6 rounded-xl shadow-custom-sm"
+                className="flex items-start gap-3 sm:gap-4 bg-background p-4 sm:p-5 md:p-6 rounded-lg sm:rounded-xl shadow-custom-sm"
               >
-                <div className="w-12 h-12 gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
-                  <info.icon className="w-6 h-6 text-primary-foreground" />
+                <div className="w-10 h-10 sm:w-12 sm:h-12 gradient-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                  <info.icon className="w-5 h-5 sm:w-6 sm:h-6 text-primary-foreground" />
                 </div>
-                <div>
-                  <h3 className="font-heading font-semibold text-foreground mb-1">
+                <div className="min-w-0 flex-1">
+                  <h3 className="font-heading font-semibold text-foreground mb-1 text-sm sm:text-base">
                     {info.title}
                   </h3>
                   {info.link ? (
                     <a
                       href={info.link}
-                      className="text-primary hover:text-primary-dark transition-colors font-medium"
+                      className="text-primary hover:text-primary-dark transition-colors font-medium text-sm sm:text-base break-all"
                       target={info.link.startsWith("http") ? "_blank" : undefined}
                       rel={
                         info.link.startsWith("http")
@@ -74,10 +74,10 @@ const Contact = () => {
                       {info.content}
                     </a>
                   ) : (
-                    <p className="text-foreground font-medium">{info.content}</p>
+                    <p className="text-foreground font-medium text-sm sm:text-base">{info.content}</p>
                   )}
                   {info.subtitle && (
-                    <p className="text-sm text-muted-foreground mt-1">
+                    <p className="text-xs sm:text-sm text-muted-foreground mt-1">
                       {info.subtitle}
                     </p>
                   )}
@@ -87,24 +87,24 @@ const Contact = () => {
           </div>
 
           {/* CTA Card */}
-          <div className="bg-background rounded-2xl p-8 md:p-10 shadow-custom-md">
+          <div className="bg-background rounded-xl sm:rounded-2xl p-5 sm:p-8 md:p-10 shadow-custom-md order-1 lg:order-2">
             <div className="text-center">
-              <div className="w-20 h-20 gradient-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                <Phone className="w-10 h-10 text-accent-foreground" />
+              <div className="w-16 h-16 sm:w-20 sm:h-20 gradient-accent rounded-full flex items-center justify-center mx-auto mb-4 sm:mb-6">
+                <Phone className="w-8 h-8 sm:w-10 sm:h-10 text-accent-foreground" />
               </div>
-              <h3 className="text-2xl font-heading font-bold text-foreground mb-4">
+              <h3 className="text-xl sm:text-2xl font-heading font-bold text-foreground mb-3 sm:mb-4">
                 Solicite seu orçamento
               </h3>
-              <p className="text-muted-foreground mb-8 leading-relaxed">
+              <p className="text-sm sm:text-base text-muted-foreground mb-6 sm:mb-8 leading-relaxed">
                 Fale diretamente com nossa equipe pelo WhatsApp. Atendimento
                 rápido e personalizado para suas necessidades.
               </p>
               <a
                 href="https://wa.me/5511999999999"
-                className="inline-flex items-center justify-center gap-3 gradient-accent text-accent-foreground px-8 py-4 rounded-xl font-heading font-bold text-lg hover:opacity-90 transition-opacity shadow-glow w-full"
+                className="inline-flex items-center justify-center gap-2 sm:gap-3 gradient-accent text-accent-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-lg sm:rounded-xl font-heading font-bold text-base sm:text-lg hover:opacity-90 transition-opacity shadow-glow w-full"
               >
                 <svg
-                  className="w-6 h-6"
+                  className="w-5 h-5 sm:w-6 sm:h-6"
                   fill="currentColor"
                   viewBox="0 0 24 24"
                   aria-hidden="true"
