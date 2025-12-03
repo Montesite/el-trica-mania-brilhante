@@ -76,62 +76,76 @@ const Header = () => {
         isScrolled ? "shadow-custom-md" : ""
       }`}
     >
-      {/* Top bar */}
-      <div className="bg-primary text-primary-foreground py-2 hidden md:block">
-        <div className="container-custom flex justify-between items-center text-sm">
-          <div className="flex items-center gap-6">
+      {/* Top bar - hidden on mobile */}
+      <div className="bg-primary text-primary-foreground py-1.5 sm:py-2 hidden md:block">
+        <div className="container-custom flex justify-between items-center text-xs sm:text-sm">
+          <div className="flex items-center gap-4 lg:gap-6">
             <a
               href="mailto:cesarmessias.gcg@gmail.com"
-              className="flex items-center gap-2 hover:text-accent transition-colors"
+              className="flex items-center gap-1.5 sm:gap-2 hover:text-accent transition-colors"
             >
-              <Mail className="w-4 h-4" />
-              cesarmessias.gcg@gmail.com
+              <Mail className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+              <span className="hidden sm:inline">cesarmessias.gcg@gmail.com</span>
+              <span className="sm:hidden">Email</span>
             </a>
           </div>
-          <p className="font-medium">Segunda a Sexta: 8h às 17h</p>
+          <p className="font-medium text-xs sm:text-sm">Seg-Sex: 8h às 17h</p>
         </div>
       </div>
 
       {/* Main header */}
-      <div className="container-custom py-4">
-        <nav className="flex items-center justify-between">
-          <Link to="/" className="flex items-center gap-3">
+      <div className="container-custom py-2 sm:py-3 lg:py-4">
+        <nav className="flex items-center justify-between gap-4">
+          <Link to="/" className="flex items-center gap-2 sm:gap-3 flex-shrink-0">
             <img
               src={logo}
               alt="ELÉTRICA MANIA - Logo"
-              className="h-12 md:h-14 w-auto"
+              className="h-10 sm:h-12 lg:h-14 w-auto"
             />
           </Link>
 
           {/* Desktop Navigation */}
-          <ul className="hidden lg:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => (
               <li key={link.href}>{renderNavLink(link)}</li>
             ))}
           </ul>
 
-          {/* CTA Buttons */}
-          <div className="hidden md:flex items-center gap-3">
+          {/* CTA Buttons - Desktop & Tablet */}
+          <div className="hidden sm:flex items-center gap-2 lg:gap-3">
             <Link
               to="/vitrine"
-              className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-lg font-heading font-semibold hover:bg-primary-dark transition-colors"
+              className="flex items-center gap-1.5 lg:gap-2 bg-primary text-primary-foreground px-3 lg:px-5 py-2 lg:py-2.5 rounded-lg font-heading font-semibold text-sm lg:text-base hover:bg-primary-dark transition-colors"
             >
-              <ShoppingBag className="w-4 h-4" />
-              Vitrine
+              <ShoppingBag className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+              <span className="hidden md:inline">Vitrine</span>
             </Link>
             <a
               href="https://wa.me/5511999999999"
-              className="flex items-center gap-2 bg-accent text-accent-foreground px-5 py-2.5 rounded-lg font-heading font-semibold hover:bg-accent-dark transition-colors shadow-custom-sm hover:shadow-custom-md"
+              className="flex items-center gap-1.5 lg:gap-2 bg-accent text-accent-foreground px-3 lg:px-5 py-2 lg:py-2.5 rounded-lg font-heading font-semibold text-sm lg:text-base hover:bg-accent-dark transition-colors shadow-custom-sm hover:shadow-custom-md"
             >
-              <Phone className="w-4 h-4" />
-              Orçamento
+              <Phone className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+              <span className="hidden md:inline">Orçamento</span>
             </a>
           </div>
 
           {/* Mobile Menu Button */}
           <button
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            className="md:hidden p-2 text-foreground hover:text-primary transition-colors"
+            className="sm:hidden p-2 text-foreground hover:text-primary transition-colors"
+            aria-label="Menu"
+          >
+            {isMobileMenuOpen ? (
+              <X className="w-6 h-6" />
+            ) : (
+              <Menu className="w-6 h-6" />
+            )}
+          </button>
+
+          {/* Tablet Menu Button (shows nav items in dropdown) */}
+          <button
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="hidden sm:block lg:hidden p-2 text-foreground hover:text-primary transition-colors"
             aria-label="Menu"
           >
             {isMobileMenuOpen ? (
@@ -142,14 +156,14 @@ const Header = () => {
           </button>
         </nav>
 
-        {/* Mobile Navigation */}
+        {/* Mobile/Tablet Navigation */}
         {isMobileMenuOpen && (
-          <div className="md:hidden mt-4 pb-4 border-t border-border pt-4 animate-fade-in">
-            <ul className="flex flex-col gap-4">
+          <div className="lg:hidden mt-3 sm:mt-4 pb-4 border-t border-border pt-4 animate-fade-in">
+            <ul className="flex flex-col gap-3 sm:gap-4">
               {navLinks.map((link) => (
                 <li key={link.href}>{renderMobileNavLink(link)}</li>
               ))}
-              <li>
+              <li className="sm:hidden">
                 <Link
                   to="/vitrine"
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -159,7 +173,7 @@ const Header = () => {
                   Acessar vitrine
                 </Link>
               </li>
-              <li>
+              <li className="sm:hidden">
                 <a
                   href="https://wa.me/5511999999999"
                   className="flex items-center justify-center gap-2 bg-accent text-accent-foreground px-6 py-3 rounded-lg font-heading font-semibold hover:bg-accent-dark transition-colors"

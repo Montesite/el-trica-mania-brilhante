@@ -70,38 +70,38 @@ const Products = () => {
   ];
 
   return (
-    <section id="produtos" className="section-padding bg-background">
+    <section id="produtos" className="py-12 sm:py-16 md:py-20 lg:py-24 bg-background">
       <div className="container-custom">
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <span className="inline-block text-primary font-heading font-semibold text-sm uppercase tracking-wider mb-4">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12 md:mb-16 px-4 sm:px-0">
+          <span className="inline-block text-primary font-heading font-semibold text-xs sm:text-sm uppercase tracking-wider mb-3 sm:mb-4">
             O que oferecemos
           </span>
-          <h2 className="text-3xl md:text-4xl font-heading font-bold text-foreground mb-6">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-heading font-bold text-foreground mb-4 sm:mb-6">
             Nossos produtos
           </h2>
-          <p className="text-lg text-muted-foreground leading-relaxed">
+          <p className="text-base sm:text-lg text-muted-foreground leading-relaxed">
             Trabalhamos com uma ampla variedade de produtos para atender todas as
             suas necessidades em construção, reforma e manutenção.
           </p>
         </div>
 
         {/* Products Grid */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 md:gap-6">
           {categories.map((category, index) => (
             <div
               key={index}
-              className="group bg-muted hover:bg-secondary p-6 rounded-2xl transition-all duration-300 hover:shadow-custom-md"
+              className="group bg-muted hover:bg-secondary p-4 sm:p-5 md:p-6 rounded-xl sm:rounded-2xl transition-all duration-300 hover:shadow-custom-md"
             >
               <div
-                className={`w-14 h-14 ${category.color} rounded-xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform`}
+                className={`w-10 h-10 sm:w-12 sm:h-12 md:w-14 md:h-14 ${category.color} rounded-lg sm:rounded-xl flex items-center justify-center mb-3 sm:mb-4 md:mb-5 group-hover:scale-110 transition-transform`}
               >
-                <category.icon className="w-7 h-7 text-primary-foreground" />
+                <category.icon className="w-5 h-5 sm:w-6 sm:h-6 md:w-7 md:h-7 text-primary-foreground" />
               </div>
-              <h3 className="text-lg font-heading font-bold text-foreground mb-2">
+              <h3 className="text-sm sm:text-base md:text-lg font-heading font-bold text-foreground mb-1.5 sm:mb-2">
                 {category.title}
               </h3>
-              <p className="text-sm text-muted-foreground leading-relaxed">
+              <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed line-clamp-3">
                 {category.description}
               </p>
             </div>
@@ -109,20 +109,20 @@ const Products = () => {
         </div>
 
         {/* CTA */}
-        <div className="mt-16 text-center">
-          <div className="bg-secondary rounded-2xl p-8 md:p-12">
-            <h3 className="text-2xl font-heading font-bold text-foreground mb-4">
+        <div className="mt-10 sm:mt-12 md:mt-16 text-center">
+          <div className="bg-secondary rounded-xl sm:rounded-2xl p-6 sm:p-8 md:p-12">
+            <h3 className="text-xl sm:text-2xl font-heading font-bold text-foreground mb-3 sm:mb-4">
               Não encontrou o que procura?
             </h3>
-            <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base text-muted-foreground mb-4 sm:mb-6 max-w-2xl mx-auto">
               Entre em contato conosco! Nossa equipe está pronta para ajudar você
               a encontrar os materiais ideais para seu projeto.
             </p>
             <a
               href="https://wa.me/5511999999999"
-              className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-lg font-heading font-semibold hover:bg-primary-dark transition-colors shadow-custom-sm hover:shadow-custom-md"
+              className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-heading font-semibold text-sm sm:text-base hover:bg-primary-dark transition-colors shadow-custom-sm hover:shadow-custom-md"
             >
-              <Zap className="w-5 h-5" />
+              <Zap className="w-4 h-4 sm:w-5 sm:h-5" />
               Falar com especialista
             </a>
           </div>
