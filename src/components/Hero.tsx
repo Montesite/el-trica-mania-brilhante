@@ -1,4 +1,5 @@
-import { Zap, ArrowRight } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Zap, ArrowRight, ShoppingBag } from "lucide-react";
 import logo from "@/assets/logo-eletrica-mania.jpg";
 
 const Hero = () => {
@@ -45,7 +46,7 @@ const Hero = () => {
               "Hei de vencer"
             </p>
 
-            <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+            <div className="flex flex-col sm:flex-row flex-wrap gap-4 justify-center lg:justify-start">
               <a
                 href="https://wa.me/5511999999999"
                 className="inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground px-8 py-4 rounded-lg font-heading font-bold text-lg hover:bg-accent-dark transition-all shadow-glow hover:shadow-lg"
@@ -53,6 +54,13 @@ const Hero = () => {
                 Fale conosco
                 <ArrowRight className="w-5 h-5" />
               </a>
+              <Link
+                to="/vitrine"
+                className="inline-flex items-center justify-center gap-2 bg-primary-foreground text-primary px-8 py-4 rounded-lg font-heading font-bold text-lg hover:bg-primary-foreground/90 transition-all"
+              >
+                <ShoppingBag className="w-5 h-5" />
+                Ver vitrine
+              </Link>
               <a
                 href="#produtos"
                 className="inline-flex items-center justify-center gap-2 bg-primary-foreground/10 text-primary-foreground border-2 border-primary-foreground/30 px-8 py-4 rounded-lg font-heading font-semibold text-lg hover:bg-primary-foreground/20 hover:border-primary-foreground/50 transition-all"
