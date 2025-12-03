@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Mail } from "lucide-react";
+import { Menu, X, Phone, Mail, ShoppingBag } from "lucide-react";
 import logo from "@/assets/logo-eletrica-mania.jpg";
 
 const Header = () => {
@@ -21,22 +21,10 @@ const Header = () => {
     { href: isHomePage ? "#inicio" : "/#inicio", label: "Início" },
     { href: isHomePage ? "#sobre" : "/#sobre", label: "Sobre" },
     { href: isHomePage ? "#produtos" : "/#produtos", label: "Produtos" },
-    { href: "/vitrine", label: "Vitrine", isPage: true },
     { href: isHomePage ? "#contato" : "/#contato", label: "Contato" },
   ];
 
-  const renderNavLink = (link: { href: string; label: string; isPage?: boolean }) => {
-    if (link.isPage) {
-      return (
-        <Link
-          to={link.href}
-          className="font-heading font-medium text-foreground hover:text-primary transition-colors relative after:absolute after:bottom-[-4px] after:left-0 after:w-0 after:h-0.5 after:bg-accent after:transition-all hover:after:w-full"
-        >
-          {link.label}
-        </Link>
-      );
-    }
-    
+  const renderNavLink = (link: { href: string; label: string }) => {
     if (!isHomePage && link.href.startsWith("/#")) {
       return (
         <Link
@@ -58,19 +46,7 @@ const Header = () => {
     );
   };
 
-  const renderMobileNavLink = (link: { href: string; label: string; isPage?: boolean }) => {
-    if (link.isPage) {
-      return (
-        <Link
-          to={link.href}
-          onClick={() => setIsMobileMenuOpen(false)}
-          className="block font-heading font-medium text-foreground hover:text-primary transition-colors py-2"
-        >
-          {link.label}
-        </Link>
-      );
-    }
-    
+  const renderMobileNavLink = (link: { href: string; label: string }) => {
     if (!isHomePage && link.href.startsWith("/#")) {
       return (
         <Link
@@ -128,20 +104,29 @@ const Header = () => {
           </Link>
 
           {/* Desktop Navigation */}
-          <ul className="hidden md:flex items-center gap-8">
+          <ul className="hidden lg:flex items-center gap-8">
             {navLinks.map((link) => (
               <li key={link.href}>{renderNavLink(link)}</li>
             ))}
           </ul>
 
-          {/* CTA Button */}
-          <a
-            href="https://wa.me/5511999999999"
-            className="hidden md:flex items-center gap-2 bg-accent text-accent-foreground px-6 py-3 rounded-lg font-heading font-semibold hover:bg-accent-dark transition-colors shadow-custom-sm hover:shadow-custom-md"
-          >
-            <Phone className="w-4 h-4" />
-            Orçamento
-          </a>
+          {/* CTA Buttons */}
+          <div className="hidden md:flex items-center gap-3">
+            <Link
+              to="/vitrine"
+              className="flex items-center gap-2 bg-primary text-primary-foreground px-5 py-2.5 rounded-lg font-heading font-semibold hover:bg-primary-dark transition-colors"
+            >
+              <ShoppingBag className="w-4 h-4" />
+              Vitrine
+            </Link>
+            <a
+              href="https://wa.me/5511999999999"
+              className="flex items-center gap-2 bg-accent text-accent-foreground px-5 py-2.5 rounded-lg font-heading font-semibold hover:bg-accent-dark transition-colors shadow-custom-sm hover:shadow-custom-md"
+            >
+              <Phone className="w-4 h-4" />
+              Orçamento
+            </a>
+          </div>
 
           {/* Mobile Menu Button */}
           <button
@@ -165,9 +150,19 @@ const Header = () => {
                 <li key={link.href}>{renderMobileNavLink(link)}</li>
               ))}
               <li>
+                <Link
+                  to="/vitrine"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 py-3 rounded-lg font-heading font-semibold hover:bg-primary-dark transition-colors"
+                >
+                  <ShoppingBag className="w-4 h-4" />
+                  Acessar vitrine
+                </Link>
+              </li>
+              <li>
                 <a
                   href="https://wa.me/5511999999999"
-                  className="flex items-center justify-center gap-2 bg-accent text-accent-foreground px-6 py-3 rounded-lg font-heading font-semibold hover:bg-accent-dark transition-colors mt-2"
+                  className="flex items-center justify-center gap-2 bg-accent text-accent-foreground px-6 py-3 rounded-lg font-heading font-semibold hover:bg-accent-dark transition-colors"
                 >
                   <Phone className="w-4 h-4" />
                   Solicitar orçamento
