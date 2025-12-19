@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { Menu, X, Phone, Mail, ShoppingBag } from "lucide-react";
+import { Menu, X, Phone, Mail, ShoppingBag, Instagram } from "lucide-react";
 import logo from "@/assets/logo-eletrica-mania.jpg";
 
 const Header = () => {
@@ -113,6 +113,15 @@ const Header = () => {
 
           {/* CTA Buttons - Desktop & Tablet */}
           <div className="hidden sm:flex items-center gap-2 lg:gap-3">
+            <a
+              href="https://www.instagram.com/eletrica_mania/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-1.5 lg:gap-2 bg-gradient-to-r from-pink-500 via-purple-500 to-orange-400 text-white px-3 lg:px-5 py-2 lg:py-2.5 rounded-lg font-heading font-semibold text-sm lg:text-base hover:opacity-90 transition-opacity shadow-custom-sm hover:shadow-custom-md"
+            >
+              <Instagram className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
+              <span className="hidden md:inline">Instagram</span>
+            </a>
             <Link
               to="/vitrine"
               className="flex items-center gap-1.5 lg:gap-2 bg-primary text-primary-foreground px-3 lg:px-5 py-2 lg:py-2.5 rounded-lg font-heading font-semibold text-sm lg:text-base hover:bg-primary-dark transition-colors"
@@ -163,6 +172,18 @@ const Header = () => {
               {navLinks.map((link) => (
                 <li key={link.href}>{renderMobileNavLink(link)}</li>
               ))}
+              <li className="sm:hidden">
+                <a
+                  href="https://www.instagram.com/eletrica_mania/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="flex items-center justify-center gap-2 bg-gradient-to-r from-pink-500 via-purple-500 to-orange-400 text-white px-6 py-3 rounded-lg font-heading font-semibold hover:opacity-90 transition-opacity"
+                >
+                  <Instagram className="w-4 h-4" />
+                  Siga no Instagram
+                </a>
+              </li>
               <li className="sm:hidden">
                 <Link
                   to="/vitrine"
