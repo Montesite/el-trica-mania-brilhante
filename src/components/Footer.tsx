@@ -77,7 +77,7 @@ const Footer = () => {
               <li className="flex items-center gap-2 sm:gap-3">
                 <Instagram className="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0" />
                 <a
-                  href="https://instagram.com/eletrica_mania"
+                  href="https://www.instagram.com/eletrica_mania/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-background/70 text-xs sm:text-sm hover:text-accent transition-colors"

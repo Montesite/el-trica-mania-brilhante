@@ -24,7 +24,7 @@ const Contact = () => {
       icon: Instagram,
       title: "Instagram",
       content: "@eletrica_mania",
-      link: "https://instagram.com/eletrica_mania",
+      link: "https://www.instagram.com/eletrica_mania/",
     },
   ];
 
