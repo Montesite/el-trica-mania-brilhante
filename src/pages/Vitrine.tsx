@@ -13,12 +13,21 @@ const Vitrine = () => {
   }, []);
 
   return (
-    <div className="h-screen w-full overflow-hidden">
-      <iframe
-        src="https://eletmania.egestor.com.br/vitrine/"
-        title="Vitrine Elétrica Mania"
-        className="w-full h-full border-none"
-      />
+    <div className="h-screen w-full overflow-hidden flex flex-col">
+      <Header />
+      
+      {/* Espaçador para o header - responsivo */}
+      {/* Mobile: ~56px, Tablet: ~88px, Desktop: ~120px */}
+      <div className="flex-shrink-0 h-[56px] sm:h-[72px] md:h-[88px] lg:h-[120px]" />
+      
+      {/* Iframe ocupa todo o espaço restante */}
+      <div className="flex-1 w-full pb-[63px]">
+        <iframe
+          src="https://eletmania.egestor.com.br/vitrine/"
+          title="Demonstração de Vitrine"
+          className="w-full h-full border-none"
+        />
+      </div>
     </div>
   );
 };
