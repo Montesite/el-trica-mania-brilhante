@@ -1,4 +1,4 @@
-import { MapPin, Mail, Clock, Instagram, Zap } from "lucide-react";
+import { MapPin, Mail, Clock, Instagram, Facebook, Zap } from "lucide-react";
 import logo from "@/assets/logo-eletrica-mania.jpg";
 
 const Footer = () => {
@@ -73,6 +73,17 @@ const Footer = () => {
                 <span className="text-background/70 text-xs sm:text-sm">
                   Seg-Sex: 8h às 17h
                 </span>
+              </li>
+              <li className="flex items-center gap-2 sm:gap-3">
+                <Facebook className="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0" />
+                <a
+                  href="https://www.facebook.com/people/Eletrica-Mania/100064391670611/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-background/70 text-xs sm:text-sm hover:text-accent transition-colors"
+                >
+                  Elétrica Mania
+                </a>
               </li>
               <li className="flex items-center gap-2 sm:gap-3">
                 <Instagram className="w-4 h-4 sm:w-5 sm:h-5 text-accent flex-shrink-0" />
