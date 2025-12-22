@@ -1,4 +1,4 @@
-import { MapPin, Phone, Mail, Clock, Instagram } from "lucide-react";
+import { MapPin, Phone, Mail, Clock, Instagram, Facebook } from "lucide-react";
 
 const Contact = () => {
   const contactInfo = [
@@ -19,6 +19,12 @@ const Contact = () => {
       title: "Horário de funcionamento",
       content: "Segunda a Sexta: 8h às 17h",
       subtitle: "Sábado, Domingo e Feriados: Fechado",
+    },
+    {
+      icon: Facebook,
+      title: "Facebook",
+      content: "Elétrica Mania",
+      link: "https://www.facebook.com/people/Eletrica-Mania/100064391670611/",
     },
     {
       icon: Instagram,
