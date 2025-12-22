@@ -20,9 +20,13 @@ const Vitrine = () => {
       {/* Mobile: ~56px, Tablet: ~88px, Desktop: ~120px */}
       <div className="flex-shrink-0 h-[56px] sm:h-[72px] md:h-[88px] lg:h-[120px]" />
       
-      {/* Conteúdo da página */}
-      <div className="flex-1 w-full">
-        {/* Área de conteúdo vazia */}
+      {/* Iframe ocupa todo o espaço restante */}
+      <div className="flex-1 w-full pb-[63px]">
+        <iframe
+          src="https://eletmania.egestor.com.br/vitrine/"
+          title="Demonstração de Vitrine"
+          className="w-full h-full border-none"
+        />
       </div>
     </div>
   );
