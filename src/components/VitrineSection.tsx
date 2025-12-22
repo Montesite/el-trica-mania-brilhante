@@ -56,7 +56,7 @@ const VitrineSection = () => {
                     Acessar vitrine
                   </Link>
                   <a
-                    href="https://wa.me/5511999999999"
+                    href="https://wa.me/5511998894090"
                     className="inline-flex items-center justify-center gap-2 bg-primary text-primary-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-lg sm:rounded-xl font-heading font-semibold text-sm sm:text-base hover:bg-primary-dark transition-colors"
                   >
                     <ExternalLink className="w-4 h-4 sm:w-5 sm:h-5" />

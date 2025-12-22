@@ -106,7 +106,7 @@ const Contact = () => {
                 rápido e personalizado para suas necessidades.
               </p>
               <a
-                href="https://wa.me/5511999999999"
+                href="https://wa.me/5511998894090"
                 className="inline-flex items-center justify-center gap-2 sm:gap-3 gradient-accent text-accent-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-lg sm:rounded-xl font-heading font-bold text-base sm:text-lg hover:opacity-90 transition-opacity shadow-glow w-full"
               >
                 <svg
