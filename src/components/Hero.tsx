@@ -48,7 +48,7 @@ const Hero = () => {
 
             <div className="flex flex-col sm:flex-row flex-wrap gap-3 sm:gap-4 justify-center lg:justify-start px-4 sm:px-0">
               <a
-                href="https://wa.me/5511999999999"
+                href="https://wa.me/5511998894090"
                 className="inline-flex items-center justify-center gap-2 bg-accent text-accent-foreground px-6 sm:px-8 py-3 sm:py-4 rounded-lg font-heading font-bold text-base sm:text-lg hover:bg-accent-dark transition-all shadow-glow hover:shadow-lg"
               >
                 Fale conosco
