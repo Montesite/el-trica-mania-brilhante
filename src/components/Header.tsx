@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, X, Phone, Mail, ShoppingBag, Instagram, Facebook } from "lucide-react";
-import logo from "@/assets/logo-eletrica-mania.jpg";
+import logo from "@/assets/logo-eletrica-mania.webp";
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);

@@ -1,5 +1,5 @@
 import { MapPin, Mail, Clock, Instagram, Facebook, Zap } from "lucide-react";
-import logo from "@/assets/logo-eletrica-mania.jpg";
+import logo from "@/assets/logo-eletrica-mania.webp";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();

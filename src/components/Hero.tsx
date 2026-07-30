@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { Zap, ArrowRight, ShoppingBag } from "lucide-react";
-import logo from "@/assets/logo-eletrica-mania.jpg";
+import logo from "@/assets/logo-eletrica-mania.webp";
 
 const Hero = () => {
   return (
